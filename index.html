@@ -1,1 +1,154 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LEVEL 100</title>
+
+<style>
+body{
+    margin:0;
+    background:#0f0f10;
+    color:#f4efe8;
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+.container{
+    padding:20px;
+    max-width:600px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#f4efe8;
+}
+
+.subtitle{
+    text-align:center;
+    color:#c7bfb7;
+    margin-bottom:30px;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    margin:8px 0;
+    border:none;
+    border-radius:14px;
+    background:#7a1830;
+    color:white;
+    font-size:16px;
+}
+
+.card{
+    background:#1b1b1e;
+    padding:24px;
+    border-radius:20px;
+    margin-top:20px;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="home">
+
+<h1>LEVEL 100</h1>
+
+<p class="subtitle">
+Nähe • Prickeln • Leidenschaft • Intim
+</p>
+
+<button onclick="selectLevel(1)">Level 1 – Nähe</button>
+<button onclick="selectLevel(2)">Level 2 – Prickeln</button>
+<button onclick="selectLevel(3)">Level 3 – Leidenschaft</button>
+<button onclick="selectLevel(4)">Level 4 – Intim</button>
+
+</div>
+
+<div id="game" class="hidden">
+
+<div class="card" id="card">
+Bitte Karte ziehen
+</div>
+
+<button onclick="drawCard()">
+Neue Karte
+</button>
+
+<button onclick="backHome()">
+Level wechseln
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let currentLevel = 1;
+
+const demoCards = {
+
+1:[
+"Fragekarte 1",
+"Fragekarte 2",
+"Fragekarte 3"
+],
+
+2:[
+"Prickeln Karte 1",
+"Prickeln Karte 2"
+],
+
+3:[
+"Leidenschaft Karte 1",
+"Leidenschaft Karte 2"
+],
+
+4:[
+"Intim Karte 1",
+"Intim Karte 2"
+]
+
+};
+
+function selectLevel(level){
+
+currentLevel = level;
+
+document.getElementById("home").classList.add("hidden");
+document.getElementById("game").classList.remove("hidden");
+
+drawCard();
+}
+
+function drawCard(){
+
+const cards = demoCards[currentLevel];
+
+const card =
+cards[Math.floor(Math.random()*cards.length)];
+
+document.getElementById("card").textContent = card;
+}
+
+function backHome(){
+
+document.getElementById("game").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
